@@ -1,0 +1,86 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 160
+skinparam shadowing false
+title 数据库 E-R 图（labres）
+
+hide circle
+skinparam linetype ortho
+
+entity "sys_user 用户" as user {
+  * user_id : BIGINT <<PK>>
+  --
+  * username : VARCHAR(32) <<UK>>
+  * password_hash : VARCHAR(255)
+  * real_name : VARCHAR(32)
+  department : VARCHAR(64)
+  * role : ENUM(STUDENT,TEACHER,ADMIN)
+  * credit_score : INT
+  * created_at : DATETIME
+}
+
+entity "lab 实验室" as lab {
+  * lab_id : BIGINT <<PK>>
+  --
+  * name : VARCHAR(64)
+  * building : VARCHAR(64)
+  * room_no : VARCHAR(16)
+  * open_time : TIME
+  * close_time : TIME
+}
+
+entity "equipment 设备" as equipment {
+  * equipment_id : BIGINT <<PK>>
+  --
+  * asset_code : VARCHAR(32) <<UK>>
+  * name : VARCHAR(64)
+  * category : VARCHAR(32)
+  * equipment_type : ENUM(FIXED,PORTABLE)
+  * lab_id : BIGINT <<FK>>
+  * status : ENUM(AVAILABLE,RETIRED)
+  * created_at : DATETIME
+}
+
+entity "reservation 预约" as reservation {
+  * reservation_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * equipment_id : BIGINT <<FK>>
+  * start_time : DATETIME
+  * end_time : DATETIME
+  * status : ENUM(RESERVED,IN_USE,OVERDUE,COMPLETED,CANCELLED,NO_SHOW)
+  checked_in_at : DATETIME
+  returned_at : DATETIME
+  * created_at : DATETIME
+}
+
+entity "maintenance_record 维护记录" as maintenance {
+  * maintenance_id : BIGINT <<PK>>
+  --
+  * equipment_id : BIGINT <<FK>>
+  * admin_id : BIGINT <<FK>>
+  * start_time : DATETIME
+  * end_time : DATETIME
+  * reason : VARCHAR(200)
+  * created_at : DATETIME
+}
+
+entity "credit_log 信用流水" as credit_log {
+  * log_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  reservation_id : BIGINT <<FK, NULL>>
+  * delta : INT
+  * balance_after : INT
+  * reason : VARCHAR(200)
+  * created_at : DATETIME
+}
+
+user ||--o{ reservation : "1:N 预约"
+equipment ||--o{ reservation : "1:N 被预约"
+lab ||--o{ equipment : "1:N 包含"
+equipment ||--o{ maintenance : "1:N 维护"
+user ||--o{ maintenance : "1:N 登记(管理员)"
+user ||--o{ credit_log : "1:N 变动"
+reservation |o--o{ credit_log : "0..1:N 关联"
+@enduml

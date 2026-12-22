@@ -1,0 +1,72 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+title 数据访问层类图（DAO 接口、JDBC 实现与事务）
+
+package "dao 接口" {
+  interface UserDao {
+    + findByUsername(username : String) : Optional<User>
+    + lockById(id : long) : Optional<User>
+    + updateCreditScore(userId : long, creditScore : int) : void
+  }
+  interface LabDao
+  interface EquipmentDao {
+    + lockById(id : long) : Optional<Equipment>
+    + search(labId, type, status) : List<Equipment>
+  }
+  interface ReservationDao {
+    + insert(reservation : Reservation) : long
+    + findByIdForUpdate(id : long) : Optional<Reservation>
+    + updateStatus(id, expected, target) : int
+  }
+  interface MaintenanceDao
+  interface CreditLogDao
+}
+
+package "dao.impl" {
+  class JdbcUserDao
+  class JdbcLabDao
+  class JdbcEquipmentDao
+  class JdbcReservationDao
+  class JdbcMaintenanceDao
+  class JdbcCreditLogDao
+}
+
+class DaoFactory {
+  - connection : Connection
+  + userDao() : UserDao
+  + labDao() : LabDao
+  + equipmentDao() : EquipmentDao
+  + reservationDao() : ReservationDao
+  + maintenanceDao() : MaintenanceDao
+  + creditLogDao() : CreditLogDao
+}
+
+class TransactionManager {
+  + execute(action : SqlFunction<T>) : T
+}
+
+class DBUtil {
+  + getConnection() : Connection {static}
+}
+
+class "MySQL labres / labres_test" as DB <<database>>
+
+UserDao <|.. JdbcUserDao
+LabDao <|.. JdbcLabDao
+EquipmentDao <|.. JdbcEquipmentDao
+ReservationDao <|.. JdbcReservationDao
+MaintenanceDao <|.. JdbcMaintenanceDao
+CreditLogDao <|.. JdbcCreditLogDao
+
+DaoFactory --> UserDao : 创建
+DaoFactory --> EquipmentDao : 创建
+DaoFactory --> ReservationDao : 创建
+TransactionManager ..> DBUtil : 获取连接
+TransactionManager --> DaoFactory : 绑定同一连接
+JdbcUserDao ..> DBUtil
+JdbcReservationDao --> DB : JDBC
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 160
+skinparam shadowing false
+title 提交预约核心业务流程图
+skinparam ActivityBackgroundColor #F5F9FF
+skinparam ActivityBorderColor #37474F
+
+start
+:客户端提交 RESERVE 请求\n(userId, equipmentId, start, end, token);
+:SessionManager 校验 token;
+if (会话有效?) then (是)
+  :获取设备级 ReentrantLock 并开启事务;
+  :SELECT ... FOR UPDATE\n锁定用户行与设备行;
+  :加载用户角色配额、信用分、有效预约数、\n冲突预约与维护记录;
+  if (设备状态 AVAILABLE\n且时间格式/对齐/开放时段/提前天数合法?) then (是)
+    if (时长 ≤ min(角色上限, 设备上限)\n且信用分 ≥ 门槛 且有效预约数 < 上限?) then (是)
+      if (与维护时段、有效预约均无重叠?) then (是)
+        :INSERT reservation (status=RESERVED);
+        :提交事务，释放锁;
+        :异步输出预约成功通知;
+        :返回 success=true 与预约详情;
+        stop
+      else (否)
+        :回滚事务，释放锁;
+        :返回 CONFLICT\n“该时段已被预约 / 处于维护期”;
+        stop
+      endif
+    else (否)
+      :回滚事务，释放锁;
+      :返回 VALIDATION_ERROR / CONFLICT\n（时长超限、信用分不足、数量达上限）;
+      stop
+    endif
+  else (否)
+    :回滚事务，释放锁;
+    :返回 VALIDATION_ERROR / CONFLICT\n（已停用、过去时间、非 30 分钟对齐等）;
+    stop
+  endif
+else (否)
+  :返回 AUTH_FAILED，提示重新登录;
+  stop
+endif
+@enduml

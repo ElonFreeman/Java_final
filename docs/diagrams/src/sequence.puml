@@ -1,0 +1,71 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 160
+skinparam shadowing false
+title 预约—签到—归还时序图（含定时任务与并发控制）
+skinparam sequenceMessageAlign center
+
+actor 学生 as S
+participant ConsoleClient as C
+participant "LabServer\nClientHandler" as H
+participant RequestRouter as R
+participant ReservationServiceImpl as RS
+participant "EquipmentLockManager /\nScheduledTask" as L
+database "MySQL" as DB
+
+== 提交预约 ==
+S -> C : 选择“提交预约”，输入设备与起止时间
+C -> H : RESERVE {equipmentId,start,end}\n(token)
+H -> R : handle(Request)
+R -> RS : reserve(userId, equipmentId, start, end)
+RS -> L : lockFor(equipmentId).lock()
+RS -> DB : BEGIN; 锁定用户行与设备行 (FOR UPDATE)
+RS -> DB : 查询冲突预约、维护记录、有效预约数
+RS -> RS : ReservationPolicy.validate(ctx)
+alt 校验失败
+  RS -> DB : ROLLBACK
+  RS --> R : 抛出 ValidationException / ConflictException
+  R --> C : success=false, code, message
+else 校验通过
+  RS -> DB : INSERT reservation; COMMIT
+  RS -> L : unlock()
+  RS --> R : Reservation
+  R --> C : success=true, data=预约详情
+end
+
+== 签到（开始后 15 分钟内） ==
+S -> C : 选择“签到”，输入预约号
+C -> H : CHECK_IN {reservationId}
+H -> R : handle(Request)
+R -> RS : checkIn(userId, reservationId)
+RS -> DB : 锁定预约行 (FOR UPDATE)
+RS -> RS : reservation.checkIn(now, 15)
+alt 未到开始时间或已超宽限期
+  RS --> R : ValidationException
+else 合法
+  RS -> DB : UPDATE ... SET status=IN_USE, checked_in_at=? WHERE status='RESERVED'
+  RS --> R : Reservation(IN_USE)
+end
+
+== 归还与逾期结算 ==
+S -> C : 选择“归还设备”，输入预约号
+C -> H : RETURN {reservationId}
+H -> R : handle(Request)
+R -> RS : finish(userId, reservationId)
+RS -> DB : 锁定预约行；锁用户行
+RS -> RS : 计算逾期分钟与 penaltyPolicy 扣分
+alt 逾期
+  RS -> DB : UPDATE reservation → COMPLETED\nUPDATE sys_user.credit_score\nINSERT credit_log
+else 按时
+  RS -> DB : UPDATE reservation → COMPLETED
+end
+RS --> R : ReturnResult(逾期分钟, 扣分, 剩余信用分)
+R --> C : success=true, data=归还结果
+
+== 定时任务 ==
+loop 每 30 秒
+  L -> RS : ReservationTaskService.processDueTasks()
+  RS -> DB : 查询超时未签到 / 超时未还候选
+  RS -> DB : 条件 UPDATE 标记 NO_SHOW（扣 10 分）/ OVERDUE
+end
+@enduml

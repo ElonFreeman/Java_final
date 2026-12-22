@@ -1,0 +1,167 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+title 领域模型类图（继承、多态与实体行为）
+
+abstract class User {
+  - id : Long
+  - username : String
+  - passwordHash : String
+  - realName : String
+  - department : String
+  - creditScore : int
+  --
+  + role() : Role
+  + maxReservationHours() : int
+  + maxActiveReservations() : int
+  + maxAdvanceDays() : int
+  + minCreditToReserve() : int
+  + applyCreditDelta(delta : int) : int
+  + canReserveByCredit() : boolean
+}
+
+class Student {
+  + maxReservationHours() : int = 4
+  + maxActiveReservations() : int = 2
+  + maxAdvanceDays() : int = 3
+  + minCreditToReserve() : int = 60
+}
+
+class Teacher {
+  + maxReservationHours() : int = 8
+  + maxActiveReservations() : int = 4
+  + maxAdvanceDays() : int = 7
+  + minCreditToReserve() : int = 60
+}
+
+class Admin {
+  + maxReservationHours() : int = 12
+  + maxActiveReservations() : int = 10
+  + maxAdvanceDays() : int = 30
+  + minCreditToReserve() : int = 0
+}
+
+abstract class Equipment {
+  - id : Long
+  - assetCode : String
+  - name : String
+  - category : String
+  - labId : Long
+  - status : EquipmentStatus
+  - labName : String
+  --
+  + type() : EquipmentType
+  + maxReservationHours() : int
+  + overduePenaltyPerHour() : int
+  + usageTip() : String
+  + isAvailable() : boolean
+  + changeStatus(newStatus : EquipmentStatus) : void
+}
+
+class FixedEquipment {
+  + maxReservationHours() : int = 8
+  + overduePenaltyPerHour() : int = 2
+  + usageTip() : String
+}
+
+class PortableEquipment {
+  + maxReservationHours() : int = 12
+  + overduePenaltyPerHour() : int = 5
+  + usageTip() : String
+}
+
+class Reservation {
+  - id : Long
+  - userId : Long
+  - equipmentId : Long
+  - startTime : LocalDateTime
+  - endTime : LocalDateTime
+  - status : ReservationStatus
+  - checkedInAt : LocalDateTime
+  - returnedAt : LocalDateTime
+  - createdAt : LocalDateTime
+  --
+  + create(userId, equipmentId, start, end, createdAt)$ : Reservation
+  + checkIn(now : LocalDateTime, graceMinutes : int) : void
+  + cancel(now : LocalDateTime) : void
+  + finish(now : LocalDateTime) : void
+  + markNoShow() : void
+  + markOverdue() : void
+  + overdueMinutes(now : LocalDateTime) : long
+  + overlaps(start, end) : boolean
+  + isBlocking() : boolean
+  + isOwnedBy(ownerId : Long) : boolean
+}
+
+class Lab {
+  - id : Long
+  - name : String
+  - building : String
+  - roomNo : String
+  - openTime : LocalTime
+  - closeTime : LocalTime
+  + openAt(date : LocalDate) : LocalDateTime
+  + closeAt(date : LocalDate) : LocalDateTime
+}
+
+class MaintenanceRecord {
+  - id : Long
+  - equipmentId : Long
+  - adminId : Long
+  - startTime : LocalDateTime
+  - endTime : LocalDateTime
+  - reason : String
+  + overlaps(start, end) : boolean
+}
+
+class CreditLog {
+  - id : Long
+  - userId : Long
+  - reservationId : Long
+  - delta : int
+  - balanceAfter : int
+  - reason : String
+  - createdAt : LocalDateTime
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum EquipmentType {
+  FIXED
+  PORTABLE
+}
+
+enum EquipmentStatus {
+  AVAILABLE
+  RETIRED
+}
+
+enum ReservationStatus {
+  RESERVED
+  IN_USE
+  OVERDUE
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+User <|-- Student
+User <|-- Teacher
+User <|-- Admin
+Equipment <|-- FixedEquipment
+Equipment <|-- PortableEquipment
+
+User "1" -- "0..*" Reservation : 预约 >
+Equipment "1" -- "0..*" Reservation : 被预约 >
+Lab "1" -- "0..*" Equipment : 包含 >
+Equipment "1" -- "0..*" MaintenanceRecord : 维护 >
+User "0..1" -- "0..*" MaintenanceRecord : 管理员登记 >
+User "1" -- "0..*" CreditLog : 信用变动 >
+Reservation "0..1" -- "0..*" CreditLog : 关联 >
+@enduml

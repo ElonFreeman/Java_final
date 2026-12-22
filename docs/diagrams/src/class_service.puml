@@ -1,0 +1,102 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 150
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+title 业务层与策略接口类图
+
+package "service 接口" {
+  interface AuthService {
+    + login(username : String, password : String) : User
+  }
+  interface EquipmentService {
+    + listLabs() : List<Lab>
+    + search(labId, type, status) : List<Equipment>
+    + listBlockingReservations(equipmentId : long) : List<Reservation>
+    + listMaintenance(equipmentId : long) : List<MaintenanceRecord>
+  }
+  interface ReservationService {
+    + reserve(userId, equipmentId, start, end) : Reservation
+    + cancel(userId, reservationId) : Reservation
+    + checkIn(userId, reservationId) : Reservation
+    + finish(userId, reservationId) : ReturnResult
+    + listMine(userId : long) : List<Reservation>
+    + listAll() : List<Reservation>
+  }
+  interface AdminService {
+    + addEquipment(...) : Equipment
+    + addMaintenance(...) : MaintenanceRecord
+    + adjustCredit(adminUserId, targetUserId, delta, reason) : User
+    + listUsers(adminUserId : long) : List<User>
+  }
+  interface ReservationTaskService {
+    + processDueTasks() : TaskSummary
+  }
+}
+
+package "service.impl" {
+  class AuthServiceImpl
+  class EquipmentServiceImpl
+  class ReservationServiceImpl {
+    - graceMinutes : int
+    - clock : Clock
+  }
+  class AdminServiceImpl
+  class ReservationTaskServiceImpl
+}
+
+package "service.policy" {
+  interface ReservationPolicy {
+    + validate(context : ReservationContext) : void
+  }
+  class DefaultReservationPolicy
+  class ReservationContext <<record>>
+  interface PenaltyPolicy {
+    + noShowPenalty() : int
+    + overduePenalty(equipment : Equipment, overdueMinutes : long) : int
+  }
+  class DefaultPenaltyPolicy
+}
+
+package "service.notify / support" {
+  interface NotificationSender {
+    + send(recipient, title, content) : void
+  }
+  class ConsoleNotificationSender
+  class NoopNotificationSender
+  class EquipmentLockManager {
+    + lockFor(equipmentId : long) : ReentrantLock
+  }
+}
+
+class TransactionManager
+class DaoFactory
+
+AuthService <|.. AuthServiceImpl
+EquipmentService <|.. EquipmentServiceImpl
+ReservationService <|.. ReservationServiceImpl
+AdminService <|.. AdminServiceImpl
+ReservationTaskService <|.. ReservationTaskServiceImpl
+
+ReservationPolicy <|.. DefaultReservationPolicy
+PenaltyPolicy <|.. DefaultPenaltyPolicy
+NotificationSender <|.. ConsoleNotificationSender
+NotificationSender <|.. NoopNotificationSender
+
+DefaultReservationPolicy ..> ReservationContext : 读取
+ReservationServiceImpl ..> ReservationPolicy : 调用
+ReservationTaskServiceImpl ..> PenaltyPolicy : 调用
+ReservationServiceImpl ..> PenaltyPolicy : 调用
+ReservationServiceImpl ..> NotificationSender : 通知
+ReservationTaskServiceImpl ..> NotificationSender : 通知
+ReservationServiceImpl --> EquipmentLockManager
+AdminServiceImpl --> EquipmentLockManager
+AuthServiceImpl --> TransactionManager
+EquipmentServiceImpl --> TransactionManager
+ReservationServiceImpl --> TransactionManager
+AdminServiceImpl --> TransactionManager
+ReservationTaskServiceImpl --> TransactionManager
+TransactionManager --> DaoFactory : 事务内创建
+@enduml

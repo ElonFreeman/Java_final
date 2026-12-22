@@ -1,0 +1,28 @@
+Running DAO 层 JDBC 集成测试
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.978 s -- in DAO 层 JDBC 集成测试
+Running Socket 服务端端到端集成测试
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.922 s -- in Socket 服务端端到端集成测试
+Running PasswordUtil 口令哈希单元测试
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in PasswordUtil 口令哈希单元测试
+Running TimeUtil 时间工具单元测试
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in TimeUtil 时间工具单元测试
+Running 领域模型：用户与设备继承多态单元测试
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in 领域模型：用户与设备继承多态单元测试
+Running Reservation 实体状态迁移与逾期计算单元测试
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in Reservation 实体状态迁移与逾期计算单元测试
+Running 并发集成测试：预约抢约与归还扣分的线程安全
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.455 s -- in 并发集成测试：预约抢约与归还扣分的线程安全
+Running ReservationService 业务层集成测试（固定时钟）
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.936 s -- in ReservationService 业务层集成测试（固定时钟）
+Running DefaultReservationPolicy 预约规则单元测试
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in DefaultReservationPolicy 预约规则单元测试
+Running DefaultPenaltyPolicy 信用处罚策略单元测试
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in DefaultPenaltyPolicy 信用处罚策略单元测试
+Running AdminService 管理业务集成测试（权限、设备、维护与信用分）
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.354 s -- in AdminService 管理业务集成测试（权限、设备、维护与信用分）
+Running ReservationTaskService 定时任务集成测试（未签到与逾期）
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in ReservationTaskService 定时任务集成测试（未签到与逾期）
+Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+Total time:  5.154 s
+Finished at: 2026-12-22T10:00:16+08:00

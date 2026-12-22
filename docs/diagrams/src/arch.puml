@@ -1,0 +1,72 @@
+@startuml
+skinparam defaultFontName "Noto Sans CJK SC"
+skinparam dpi 160
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam ArrowColor #37474F
+title 实验室设备预约与管理系统 总体架构图
+
+package "控制层（客户端）" as ClientLayer #E3F2FD {
+  [ClientMain\n程序入口] as ClientMain
+  [ConsoleClient\n角色菜单 / 输入输出] as ConsoleClient
+  [ServerConnection\nSocket 长连接] as ServerConnection
+}
+
+package "网络通信（TCP 9527）" as NetLayer #FFF8E1 {
+  [行分隔 JSON 协议\nRequest {action,token,data}\nResponse {success,code,message,data}] as Protocol
+}
+
+package "控制层（服务端）" as ServerLayer #E8F5E9 {
+  [LabServer\nServerSocket + 固定线程池 + 定时调度] as LabServer
+  [ClientHandler\n每连接一个线程任务] as ClientHandler
+  [RequestRouter\n鉴权 / 路由 / 异常转统一响应] as Router
+  [SessionManager\nConcurrentHashMap 会话] as Session
+  [定时任务调度\nScheduledExecutorService] as Scheduler
+}
+
+package "业务逻辑层（Service）" as BizLayer #F3E5F5 {
+  [AuthService\n登录认证] as Auth
+  [EquipmentService\n实验室/设备查询] as EquipSvc
+  [ReservationService\n预约/取消/签到/归还] as ResSvc
+  [AdminService\n设备/维护/信用管理] as AdminSvc
+  [ReservationTaskService\n未签到与逾期处理] as TaskSvc
+  interface "ReservationPolicy / PenaltyPolicy\nNotificationSender" as Policy
+  [EquipmentLockManager\n设备级 ReentrantLock] as LockMgr
+}
+
+package "数据访问层（DAO）" as DaoLayer #FBE9E7 {
+  [TransactionManager\n编程式事务：提交/回滚] as Tx
+  [DaoFactory\n按连接创建各表 DAO] as DaoFactory
+  [UserDao / LabDao / EquipmentDao\nReservationDao / MaintenanceDao / CreditLogDao] as DaoIfs
+  [Jdbc*DaoImpl\nPreparedStatement 参数化 SQL] as JdbcImpl
+}
+
+database "MySQL 8+（Docker 容器 java-JDBC）\nlabres（演示库） / labres_test（测试库）" as DB
+
+ClientMain --> ConsoleClient
+ConsoleClient --> ServerConnection
+ServerConnection --> Protocol : TCP
+Protocol --> LabServer
+LabServer --> ClientHandler : 线程池分发
+ClientHandler --> Router
+Router --> Session
+Router --> Auth
+Router --> EquipSvc
+Router --> ResSvc
+Router --> AdminSvc
+Scheduler --> TaskSvc : 周期触发
+ResSvc --> Policy
+TaskSvc --> Policy
+ResSvc --> LockMgr
+AdminSvc --> LockMgr
+Auth --> Tx
+EquipSvc --> Tx
+ResSvc --> Tx
+AdminSvc --> Tx
+TaskSvc --> Tx
+Tx --> DaoFactory
+DaoFactory --> DaoIfs
+DaoIfs <|.. JdbcImpl
+JdbcImpl --> DB : JDBC
+@enduml

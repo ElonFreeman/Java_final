@@ -1,0 +1,81 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @258e2e41 (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/org.eclipse.sisu.inject-0.9.0.M3.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< edu.cjsy:lab-reservation >----------------------
+[INFO] Building 实验室设备预约与管理系统 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ lab-reservation ---
+[INFO] Deleting /home/fedora/Java_Projects/final_proj/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lab-reservation ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ lab-reservation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 76 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lab-reservation ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ lab-reservation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.7.0:test (default-test) @ lab-reservation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running DAO 层 JDBC 集成测试
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.004 s -- in DAO 层 JDBC 集成测试
+[INFO] Running Socket 服务端端到端集成测试
+12月 22, 2026 11:10:44 上午 edu.cjsy.labres.server.LabServer start
+信息: 服务端已启动，监听端口 43025，线程池大小 8
+12月 22, 2026 11:10:45 上午 edu.cjsy.labres.server.LabServer stop
+信息: 服务端已停止
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.881 s -- in Socket 服务端端到端集成测试
+[INFO] Running PasswordUtil 口令哈希单元测试
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in PasswordUtil 口令哈希单元测试
+[INFO] Running TimeUtil 时间工具单元测试
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in TimeUtil 时间工具单元测试
+[INFO] Running 领域模型：用户与设备继承多态单元测试
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in 领域模型：用户与设备继承多态单元测试
+[INFO] Running Reservation 实体状态迁移与逾期计算单元测试
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Reservation 实体状态迁移与逾期计算单元测试
+[INFO] Running 并发集成测试：预约抢约与归还扣分的线程安全
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.411 s -- in 并发集成测试：预约抢约与归还扣分的线程安全
+[INFO] Running ReservationService 业务层集成测试（固定时钟）
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.914 s -- in ReservationService 业务层集成测试（固定时钟）
+[INFO] Running DefaultReservationPolicy 预约规则单元测试
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in DefaultReservationPolicy 预约规则单元测试
+[INFO] Running DefaultPenaltyPolicy 信用处罚策略单元测试
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in DefaultPenaltyPolicy 信用处罚策略单元测试
+[INFO] Running AdminService 管理业务集成测试（权限、设备、维护与信用分）
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.298 s -- in AdminService 管理业务集成测试（权限、设备、维护与信用分）
+[INFO] Running ReservationTaskService 定时任务集成测试（未签到与逾期）
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in ReservationTaskService 定时任务集成测试（未签到与逾期）
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.445 s
+[INFO] Finished at: 2026-12-22T11:10:47+08:00
+[INFO] ------------------------------------------------------------------------
