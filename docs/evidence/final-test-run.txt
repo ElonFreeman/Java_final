@@ -7,7 +7,7 @@ WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
 WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @258e2e41 (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/org.eclipse.sisu.inject-0.9.0.M3.jar)
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @3b938003 (file:/home/fedora/.local/opt/apache-maven-3.9.9/lib/org.eclipse.sisu.inject-0.9.0.M3.jar)
 WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
 WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
 [INFO] Scanning for projects...
@@ -41,33 +41,33 @@ WARNING: Mutating final fields will be blocked in a future release unless final 
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running DAO 层 JDBC 集成测试
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.004 s -- in DAO 层 JDBC 集成测试
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.089 s -- in DAO 层 JDBC 集成测试
 [INFO] Running Socket 服务端端到端集成测试
-12月 22, 2026 11:10:44 上午 edu.cjsy.labres.server.LabServer start
-信息: 服务端已启动，监听端口 43025，线程池大小 8
-12月 22, 2026 11:10:45 上午 edu.cjsy.labres.server.LabServer stop
-信息: 服务端已停止
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.881 s -- in Socket 服务端端到端集成测试
+Dec 23, 2026 11:09:40 AM edu.cjsy.labres.server.LabServer start
+INFO: 服务端已启动，监听端口 38203，线程池大小 8
+Dec 23, 2026 11:09:41 AM edu.cjsy.labres.server.LabServer stop
+INFO: 服务端已停止
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.945 s -- in Socket 服务端端到端集成测试
 [INFO] Running PasswordUtil 口令哈希单元测试
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in PasswordUtil 口令哈希单元测试
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in PasswordUtil 口令哈希单元测试
 [INFO] Running TimeUtil 时间工具单元测试
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in TimeUtil 时间工具单元测试
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in TimeUtil 时间工具单元测试
 [INFO] Running 领域模型：用户与设备继承多态单元测试
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in 领域模型：用户与设备继承多态单元测试
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in 领域模型：用户与设备继承多态单元测试
 [INFO] Running Reservation 实体状态迁移与逾期计算单元测试
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Reservation 实体状态迁移与逾期计算单元测试
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in Reservation 实体状态迁移与逾期计算单元测试
 [INFO] Running 并发集成测试：预约抢约与归还扣分的线程安全
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.411 s -- in 并发集成测试：预约抢约与归还扣分的线程安全
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.508 s -- in 并发集成测试：预约抢约与归还扣分的线程安全
 [INFO] Running ReservationService 业务层集成测试（固定时钟）
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.914 s -- in ReservationService 业务层集成测试（固定时钟）
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.026 s -- in ReservationService 业务层集成测试（固定时钟）
 [INFO] Running DefaultReservationPolicy 预约规则单元测试
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in DefaultReservationPolicy 预约规则单元测试
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in DefaultReservationPolicy 预约规则单元测试
 [INFO] Running DefaultPenaltyPolicy 信用处罚策略单元测试
 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in DefaultPenaltyPolicy 信用处罚策略单元测试
 [INFO] Running AdminService 管理业务集成测试（权限、设备、维护与信用分）
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.298 s -- in AdminService 管理业务集成测试（权限、设备、维护与信用分）
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.342 s -- in AdminService 管理业务集成测试（权限、设备、维护与信用分）
 [INFO] Running ReservationTaskService 定时任务集成测试（未签到与逾期）
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in ReservationTaskService 定时任务集成测试（未签到与逾期）
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in ReservationTaskService 定时任务集成测试（未签到与逾期）
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -76,6 +76,6 @@ WARNING: Mutating final fields will be blocked in a future release unless final 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  6.445 s
-[INFO] Finished at: 2026-12-22T11:10:47+08:00
+[INFO] Total time:  7.021 s
+[INFO] Finished at: 2026-12-23T11:09:44+08:00
 [INFO] ------------------------------------------------------------------------

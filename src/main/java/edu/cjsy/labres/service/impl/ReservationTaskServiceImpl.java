@@ -70,8 +70,10 @@ public class ReservationTaskServiceImpl implements ReservationTaskService {
                     if (rows != 1) {
                         return null;
                     }
-                    Equipment equipment = dao.equipmentDao().findById(reservation.getEquipmentId()).orElse(null);
-                    String equipmentName = equipment == null ? ("#" + reservation.getEquipmentId()) : equipment.getName();
+                    Equipment equipment = dao.equipmentDao()
+                            .findById(reservation.getEquipmentId()).orElse(null);
+                    String equipmentName = equipment == null
+                            ? ("#" + reservation.getEquipmentId()) : equipment.getName();
                     User user = dao.userDao().lockById(reservation.getUserId()).orElse(null);
                     int actualDelta = 0;
                     int creditAfter = user == null ? 0 : user.getCreditScore();
@@ -118,11 +120,13 @@ public class ReservationTaskServiceImpl implements ReservationTaskService {
                             || !now.isAfter(reservation.getEndTime())) {
                         return null;
                     }
-                    int rows = dao.reservationDao().updateStatus(id, ReservationStatus.IN_USE, ReservationStatus.OVERDUE);
+                    int rows = dao.reservationDao()
+                            .updateStatus(id, ReservationStatus.IN_USE, ReservationStatus.OVERDUE);
                     if (rows != 1) {
                         return null;
                     }
-                    Equipment equipment = dao.equipmentDao().findById(reservation.getEquipmentId()).orElse(null);
+                    Equipment equipment = dao.equipmentDao()
+                            .findById(reservation.getEquipmentId()).orElse(null);
                     User user = dao.userDao().findById(reservation.getUserId()).orElse(null);
                     String recipient = user == null ? "用户#" + reservation.getUserId()
                             : user.getRealName() + "(" + user.getUsername() + ")";

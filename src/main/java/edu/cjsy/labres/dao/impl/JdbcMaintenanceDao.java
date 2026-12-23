@@ -30,8 +30,8 @@ public class JdbcMaintenanceDao implements MaintenanceDao {
 
     @Override
     public long insert(MaintenanceRecord record) throws SQLException {
-        String sql = "INSERT INTO maintenance_record (equipment_id, admin_id, start_time, end_time, reason, created_at) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO maintenance_record (equipment_id, admin_id, start_time, "
+                + "end_time, reason, created_at) VALUES (?, ?, ?, ?, ?, ?)";
         LocalDateTime createdAt = record.getCreatedAt() == null ? LocalDateTime.now() : record.getCreatedAt();
         try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, record.getEquipmentId());
